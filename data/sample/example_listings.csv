@@ -1,0 +1,9 @@
+PetID,Type,Name,Age,Breed1,Breed2,Gender,Color1,Color2,Color3,MaturitySize,FurLength,Vaccinated,Dewormed,Sterilized,Health,Quantity,Fee,State,VideoAmt,PhotoAmt,Description
+demo-01,1,Biscuit,6,307,0,1,1,2,0,2,1,2,2,2,1,1,0,41326,0,3,"Friendly young dog found near a market. Gets along with other dogs and loves walks. Looking for a patient family."
+demo-02,2,Mochi,2,265,0,2,1,7,0,1,1,2,1,2,1,1,0,41326,0,6,"Playful kitten, litter trained and very curious. Eats dry and wet food. Healthy and ready for a new home with lots of toys and attention from the family."
+demo-03,1,,48,307,0,1,1,0,0,2,1,1,1,1,1,1,0,41401,0,0,""
+demo-04,1,Rex,24,307,0,1,2,0,0,3,2,1,1,1,1,1,100,41326,0,1,"Adult male dog, calm."
+demo-05,2,No Name Yet,1,266,0,3,1,2,7,1,1,2,2,2,1,4,0,41401,0,2,"Four kittens rescued together. Please adopt."
+demo-06,1,Luna,3,307,0,2,2,5,0,2,1,1,1,2,1,1,50,41327,1,8,"Sweet puppy with a gentle personality. Vaccinated and dewormed. Enjoys belly rubs and playing fetch in the garden. Good with children and other dogs. Adoption fee covers vaccination."
+demo-07,2,Oreo,36,266,0,1,1,2,0,2,1,3,3,3,1,1,0,41330,0,1,"Shy cat."
+demo-08,1,Max,96,307,0,1,1,0,0,3,1,1,1,1,2,1,0,41326,0,2,"Senior dog with a minor injury that is healing. Needs a quiet home."

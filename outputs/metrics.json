@@ -1,0 +1,306 @@
+{
+  "split": {
+    "train_rows": 12464,
+    "test_rows": 2529,
+    "train_rescuers": 4476,
+    "test_rescuers": 1119
+  },
+  "tuning": {
+    "Decision Tree (expanded)": {
+      "best_params": {
+        "max_depth": 8,
+        "min_samples_leaf": 100
+      },
+      "cv_recall_at_20pct": 0.3803
+    },
+    "Random Forest (expanded)": {
+      "best_params": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5
+      },
+      "cv_recall_at_20pct": 0.4019
+    },
+    "P2 Decision Tree (4 features)": {
+      "best_params": {
+        "max_depth": 4
+      },
+      "cv_recall_at_20pct": 0.3002
+    }
+  },
+  "selected_model": "Random Forest (expanded)",
+  "comparison": [
+    {
+      "approach": "Majority baseline",
+      "accuracy": 0.27876631079478054,
+      "correct": 705.0,
+      "n": 2529.0,
+      "macro_f1": 0.08719851576994433,
+      "qwk": 0.0,
+      "review_share": NaN,
+      "review_n_reviewed": NaN,
+      "review_long_wait_total": NaN,
+      "review_long_wait_caught": NaN,
+      "review_long_wait_missed": NaN,
+      "review_recall": NaN,
+      "review_precision": NaN,
+      "review_base_rate": NaN,
+      "review_lift": NaN
+    },
+    {
+      "approach": "P2 Decision Tree (4 features)",
+      "accuracy": 0.34400948991696323,
+      "correct": 870.0,
+      "n": 2529.0,
+      "macro_f1": 0.24086320659367572,
+      "qwk": 0.22010125917465395,
+      "review_share": 0.2,
+      "review_n_reviewed": 506.0,
+      "review_long_wait_total": 705.0,
+      "review_long_wait_caught": 222.0,
+      "review_long_wait_missed": 483.0,
+      "review_recall": 0.3148936170212766,
+      "review_precision": 0.43873517786561267,
+      "review_base_rate": 0.27876631079478054,
+      "review_lift": 1.5738457657051552
+    },
+    {
+      "approach": "Decision Tree (expanded)",
+      "accuracy": 0.3554764729141953,
+      "correct": 899.0,
+      "n": 2529.0,
+      "macro_f1": 0.2521967519392937,
+      "qwk": 0.30710066479564235,
+      "review_share": 0.2,
+      "review_n_reviewed": 506.0,
+      "review_long_wait_total": 705.0,
+      "review_long_wait_caught": 267.0,
+      "review_long_wait_missed": 438.0,
+      "review_recall": 0.37872340425531914,
+      "review_precision": 0.5276679841897233,
+      "review_base_rate": 0.27876631079478054,
+      "review_lift": 1.8928685560507945
+    },
+    {
+      "approach": "Random Forest (expanded)",
+      "accuracy": 0.3748517200474496,
+      "correct": 948.0,
+      "n": 2529.0,
+      "macro_f1": 0.26895903848267577,
+      "qwk": 0.31333893194482587,
+      "review_share": 0.2,
+      "review_n_reviewed": 506.0,
+      "review_long_wait_total": 705.0,
+      "review_long_wait_caught": 286.0,
+      "review_long_wait_missed": 419.0,
+      "review_recall": 0.4056737588652482,
+      "review_precision": 0.5652173913043478,
+      "review_base_rate": 0.27876631079478054,
+      "review_lift": 2.0275670675300645
+    },
+    {
+      "approach": "Simple rule (fewest photos, oldest)",
+      "accuracy": NaN,
+      "correct": NaN,
+      "n": NaN,
+      "macro_f1": NaN,
+      "qwk": NaN,
+      "review_share": 0.2,
+      "review_n_reviewed": 506.0,
+      "review_long_wait_total": 705.0,
+      "review_long_wait_caught": 199.0,
+      "review_long_wait_missed": 506.0,
+      "review_recall": 0.2822695035460993,
+      "review_precision": 0.3932806324110672,
+      "review_base_rate": 0.27876631079478054,
+      "review_lift": 1.4107896728618283
+    }
+  ],
+  "capacity_sensitivity": {
+    "P2 Decision Tree (4 features)": {
+      "10%": {
+        "share": 0.1,
+        "n_reviewed": 253,
+        "long_wait_total": 705,
+        "long_wait_caught": 114,
+        "long_wait_missed": 591,
+        "recall": 0.16170212765957448,
+        "precision": 0.4505928853754941,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.6163821377512406
+      },
+      "20%": {
+        "share": 0.2,
+        "n_reviewed": 506,
+        "long_wait_total": 705,
+        "long_wait_caught": 222,
+        "long_wait_missed": 483,
+        "recall": 0.3148936170212766,
+        "precision": 0.43873517786561267,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.5738457657051552
+      },
+      "30%": {
+        "share": 0.3,
+        "n_reviewed": 759,
+        "long_wait_total": 705,
+        "long_wait_caught": 321,
+        "long_wait_missed": 384,
+        "recall": 0.4553191489361702,
+        "precision": 0.42292490118577075,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.5171306029770415
+      }
+    },
+    "Decision Tree (expanded)": {
+      "10%": {
+        "share": 0.1,
+        "n_reviewed": 253,
+        "long_wait_total": 705,
+        "long_wait_caught": 141,
+        "long_wait_missed": 564,
+        "recall": 0.2,
+        "precision": 0.5573122529644269,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.999209486166008
+      },
+      "20%": {
+        "share": 0.2,
+        "n_reviewed": 506,
+        "long_wait_total": 705,
+        "long_wait_caught": 267,
+        "long_wait_missed": 438,
+        "recall": 0.37872340425531914,
+        "precision": 0.5276679841897233,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.8928685560507945
+      },
+      "30%": {
+        "share": 0.3,
+        "n_reviewed": 759,
+        "long_wait_total": 705,
+        "long_wait_caught": 365,
+        "long_wait_missed": 340,
+        "recall": 0.5177304964539007,
+        "precision": 0.48089591567852435,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.7250861996467917
+      }
+    },
+    "Random Forest (expanded)": {
+      "10%": {
+        "share": 0.1,
+        "n_reviewed": 253,
+        "long_wait_total": 705,
+        "long_wait_caught": 156,
+        "long_wait_missed": 549,
+        "recall": 0.22127659574468084,
+        "precision": 0.616600790513834,
+        "base_rate": 0.27876631079478054,
+        "lift": 2.2118913463964343
+      },
+      "20%": {
+        "share": 0.2,
+        "n_reviewed": 506,
+        "long_wait_total": 705,
+        "long_wait_caught": 286,
+        "long_wait_missed": 419,
+        "recall": 0.4056737588652482,
+        "precision": 0.5652173913043478,
+        "base_rate": 0.27876631079478054,
+        "lift": 2.0275670675300645
+      },
+      "30%": {
+        "share": 0.3,
+        "n_reviewed": 759,
+        "long_wait_total": 705,
+        "long_wait_caught": 389,
+        "long_wait_missed": 316,
+        "recall": 0.5517730496453901,
+        "precision": 0.5125164690382081,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.838516525103019
+      }
+    },
+    "Simple rule (fewest photos, oldest)": {
+      "10%": {
+        "share": 0.1,
+        "n_reviewed": 253,
+        "long_wait_total": 705,
+        "long_wait_caught": 125,
+        "long_wait_missed": 580,
+        "recall": 0.1773049645390071,
+        "precision": 0.49407114624505927,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.772348835253553
+      },
+      "20%": {
+        "share": 0.2,
+        "n_reviewed": 506,
+        "long_wait_total": 705,
+        "long_wait_caught": 199,
+        "long_wait_missed": 506,
+        "recall": 0.2822695035460993,
+        "precision": 0.3932806324110672,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.4107896728618283
+      },
+      "30%": {
+        "share": 0.3,
+        "n_reviewed": 759,
+        "long_wait_total": 705,
+        "long_wait_caught": 286,
+        "long_wait_missed": 419,
+        "recall": 0.4056737588652482,
+        "precision": 0.37681159420289856,
+        "base_rate": 0.27876631079478054,
+        "lift": 1.3517113783533765
+      }
+    }
+  },
+  "final_recall_at_20pct_ci95": [
+    0.36888561673068715,
+    0.44029988130041986
+  ],
+  "gain_vs_p2_ci95": [
+    0.055160884603291056,
+    0.14047127418782174
+  ],
+  "final_confusion_matrix": [
+    [
+      0,
+      23,
+      17,
+      2,
+      19
+    ],
+    [
+      0,
+      175,
+      212,
+      35,
+      141
+    ],
+    [
+      0,
+      136,
+      239,
+      55,
+      233
+    ],
+    [
+      0,
+      93,
+      185,
+      50,
+      209
+    ],
+    [
+      0,
+      68,
+      115,
+      38,
+      484
+    ]
+  ],
+  "high_priority_threshold": 0.4289125041630362
+}

@@ -1,0 +1,117 @@
+{
+  "model_name": "Random Forest (expanded)",
+  "estimator": "RandomForestClassifier",
+  "parameters": {
+    "max_features": "sqrt",
+    "min_samples_leaf": 5
+  },
+  "trained_on": "12,464 listings from 4,476 rescuers (80% of rescuer groups, random_state=42)",
+  "input_columns": [
+    "Type",
+    "Age",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "VideoAmt",
+    "PhotoAmt",
+    "Name",
+    "Description"
+  ],
+  "model_features": [
+    "Type",
+    "Age",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "VideoAmt",
+    "PhotoAmt",
+    "DescriptionWords",
+    "HasName",
+    "IsMixedBreed"
+  ],
+  "output": {
+    "predict": "AdoptionSpeed class 0-4",
+    "class_labels": {
+      "0": "Same day",
+      "1": "1-7 days",
+      "2": "8-30 days",
+      "3": "31-90 days",
+      "4": "Not adopted after 100 days"
+    },
+    "long_wait_score": "predicted probability of class 4 (not adopted after 100 days)"
+  },
+  "review_share": 0.2,
+  "high_priority_threshold": 0.428913,
+  "heldout_metrics": {
+    "accuracy": 0.3748517200474496,
+    "correct": 948,
+    "n": 2529,
+    "macro_f1": 0.26895903848267577,
+    "qwk": 0.31333893194482587,
+    "review_list_at_20pct": {
+      "share": 0.2,
+      "n_reviewed": 506,
+      "long_wait_total": 705,
+      "long_wait_caught": 286,
+      "long_wait_missed": 419,
+      "recall": 0.4056737588652482,
+      "precision": 0.5652173913043478,
+      "base_rate": 0.27876631079478054,
+      "lift": 2.0275670675300645
+    }
+  },
+  "sample_check": {
+    "file": "data/sample/example_listings.csv",
+    "expected_predictions": [
+      4,
+      1,
+      4,
+      4,
+      1,
+      3,
+      4,
+      4
+    ],
+    "expected_long_wait_scores": [
+      0.560824,
+      0.091966,
+      0.678253,
+      0.676521,
+      0.199578,
+      0.203891,
+      0.542947,
+      0.618266
+    ]
+  },
+  "environment": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}

@@ -25,7 +25,7 @@ from build_docs import find_browser  # noqa: E402  (same browser lookup as the P
 
 MD, CSS = HERE / "final_report.md", HERE / "report.css"
 OUT_HTML, OUT_PDF = HERE / "final_report.html", HERE / "final_report.pdf"
-IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)(\{width=(\d+)%\})?")
+IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)(\{width=(\d+)%\})?(\n\n(\*\*Figure [^\n]+))?")
 
 
 def front_matter(text: str) -> tuple[dict, str]:
@@ -45,8 +45,12 @@ def embed_images(text: str) -> str:
         if not path.exists():
             sys.exit(f"Image not found: {src}")
         data = base64.b64encode(path.read_bytes()).decode()
+        caption = ""
+        if m.group(6):  # keep the "**Figure N.** ..." paragraph on the same page as its image
+            inner = markdown.markdown(m.group(6))[3:-4]  # strip <p>...</p>
+            caption = f"<figcaption>{inner}</figcaption>"
         return (f'<figure><img alt="{html.escape(alt)}" style="width:{width}%" '
-                f'src="data:image/png;base64,{data}"></figure>')
+                f'src="data:image/png;base64,{data}">{caption}</figure>')
     return IMAGE.sub(repl, text)
 
 

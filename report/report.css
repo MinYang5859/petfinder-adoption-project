@@ -11,6 +11,7 @@ td:first-child { min-width: 1.3in; }
 td code { overflow-wrap: anywhere; word-break: break-word; }
 figure { margin: 12px 0 4px; text-align:center; break-inside: avoid; }
 figure img { max-width: 100%; }
+figcaption { text-align: left; font-size: 10.5pt; margin-top: 6px; }
 code { font-size: 9pt; background:#f1f6fd; padding: 0 3px; border-radius:3px; }
 a { color:#1d5fb0; word-break: break-word; }
 @page { size: Letter; margin: 0.6in 0.6in 0.65in; }

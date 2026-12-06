@@ -1,0 +1,43 @@
+{
+  "batch": "simulated_shift",
+  "checked_utc": "2026-12-06T08:10:24+00:00",
+  "rows": 2529,
+  "status": "INVESTIGATE",
+  "reasons": [
+    "Age distribution shifted (PSI 4.39)",
+    "PhotoAmt distribution shifted (PSI 1.32)",
+    "risk-score distribution shifted (PSI 1.61)",
+    "flag rate 59.5% vs reference 21.7%",
+    "review-list recall fell to 29.5%"
+  ],
+  "schema_ok": true,
+  "feature_psi": {
+    "Type": 0.0,
+    "Age": 4.3912,
+    "Breed1": 0.0007,
+    "Breed2": 0.0018,
+    "Gender": 0.0006,
+    "Color1": 0.0039,
+    "Color2": 0.0038,
+    "Color3": 0.0,
+    "MaturitySize": 0.0122,
+    "FurLength": 0.0007,
+    "Vaccinated": 0.0002,
+    "Dewormed": 0.0109,
+    "Sterilized": 0.0003,
+    "Health": 0.0,
+    "Quantity": 0.0058,
+    "Fee": 0.0001,
+    "State": 0.0133,
+    "VideoAmt": 0.0,
+    "PhotoAmt": 1.3195,
+    "DescriptionWords": 0.0086,
+    "HasName": 0.0,
+    "IsMixedBreed": 0.0
+  },
+  "score_psi": 1.613,
+  "flag_rate": 0.5951,
+  "reference_flag_rate": 0.2168,
+  "recall_at_share": 0.295,
+  "reference_recall_at_share": 0.4057
+}

@@ -1,0 +1,9 @@
+.venv
+.git
+data/raw
+outputs
+report
+presentation
+docs
+figures
+notebooks

@@ -144,8 +144,14 @@ If the kernel is missing: `.venv\Scripts\python -m ipykernel install --user --na
   `{"listings": [...], "capacity": 2}` returns the ranked list; an invalid code such as `"Type": 9`
   returns HTTP 422. `tests/test_api.py` checks all of this (`12 passed` with the extras installed).
   Stop the server with Ctrl+C.
-- **Docker — verified.** Start Docker Desktop, then `docker build -t petfinder-api .` (note the final
-  dot) and `docker run --rm -p 8000:8000 petfinder-api`; open http://127.0.0.1:8000/health.
+- **Docker — verified.** Start Docker Desktop, then from the repository root:
+  1. Build: `docker build -t petfinder-api .` (note the final dot). The image installs the pinned
+     dependencies and copies `src/`, `api/`, `data/sample/` and the saved model from `artifacts/`;
+     the Dockerfile itself contains only build instructions.
+  2. Reproducible test inside the container: `docker run --rm petfinder-api python src/load_and_test.py`
+     → expected last line `RESULT: PASS - reloaded model matches the saved run`.
+  3. Run the API: `docker run --rm -p 8000:8000 petfinder-api`, open http://127.0.0.1:8000/health,
+     stop with Ctrl+C.
 - Screenshots of these checks: `docs/evidence/` (index in `docs/evidence/README.md`).
 
 ## Rebuilding the documents

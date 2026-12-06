@@ -122,7 +122,7 @@ The P2 tree reproduces exactly (34.40%, 870 of 2,529 correct), confirming that t
 
 **MLOps monitoring (bonus).** `python src/monitor.py --demo` compares new batches against a reference profile saved at training time using the Population Stability Index for every feature and for the score, the share of listings above the High threshold, and — when outcomes are known — review-list recall. Rules: PSI 0.10–0.25 or a flag-rate change above 5 points → WATCH; PSI above 0.25, schema errors, or recall more than 10 points below the held-out value → INVESTIGATE (check the data feed, then retrain). Evidence: the held-out rescuers return **OK**; a simulated broken feed (photos missing for 40% of listings and ages entered in weeks) returns **INVESTIGATE**, with Age PSI 4.39, PhotoAmt PSI 1.32, flag rate 59.5% vs 21.7%, and recall falling to 29.5%. Every check is appended to `outputs/monitoring/monitoring_log.csv`.
 
-**API and Docker (bonus).** `api/app.py` (FastAPI) exposes the same scoring code as a `/score` endpoint with an interactive `/docs` page. Requests are checked twice: the request schema rejects wrong types or negative values, and the project's own validation rejects valid integers that are not valid codes (for example `Type: 9`); both return HTTP 422 with a readable message. On the author's Windows machine the API returned `{"status":"ok","model":"Random Forest (expanded)"}` at `/health`, scored fictional listing demo-03 at 0.6783 (High, review now) exactly as the command-line tool does, and returned 422 for `Type: 9`. The `Dockerfile` packages the API with the saved model; `docker build` completed and the container answered `/health` with HTTP 200. Screenshots are in `docs/evidence/`.
+**API and Docker (bonus).** `api/app.py` (FastAPI) exposes the same scoring code as a `/score` endpoint with an interactive `/docs` page. Requests are checked twice: the request schema rejects wrong types or negative values, and the project's own validation rejects valid integers that are not valid codes (for example `Type: 9`); both return HTTP 422 with a readable message. On the author's Windows machine the API returned `{"status":"ok","model":"Random Forest (expanded)"}` at `/health`, scored fictional listing demo-03 at 0.6783 (High, review now) exactly as the command-line tool does, and returned 422 for `Type: 9`. The `Dockerfile` installs the pinned dependencies and copies the code and the saved model into the image (the Dockerfile holds instructions only, no weights). `docker build` completed; the reload test run inside the container (`docker run --rm petfinder-api python src/load_and_test.py`) printed `RESULT: PASS`; and the container answered `/health` with HTTP 200. Key screenshots are in Appendix C; the full set is in `docs/evidence/`.
 
 **Rerun everything.** From the repository root: create the virtual environment, `pip install -r requirements.txt`, place `train.csv` in `data/raw/`, then run `python src/train.py` (under a minute on the author's laptop), `python src/load_and_test.py`, `python src/score_listings.py data/sample/example_listings.csv --capacity 3` and `python src/monitor.py --demo`. Results are deterministic (`random_state=42`) and were reproduced exactly on Windows (Python 3.13.5) and Linux (Python 3.13). The artifact must be loaded with scikit-learn 1.9.1 and joblib 1.6.0.
 
@@ -208,3 +208,27 @@ Vice. (2020). *Data science community rocked by pet adoption contest cheating sc
 | `docs/` | P1 revision PDFs, pipeline diagram, evidence screenshots, revision log, `build_docs.py` |
 
 Input fields (Kaggle codes): Type 1 dog / 2 cat; Age in months; Breed1/Breed2 breed codes (`breed_labels.csv`, 307 = mixed breed); Gender 1 male / 2 female / 3 mixed group; Color1–3 colour codes; MaturitySize 1–4 small–extra large (0 not specified); FurLength 1–3 short–long (0 not specified); Vaccinated, Dewormed, Sterilized 1 yes / 2 no / 3 not sure; Health 1 healthy / 2 minor injury / 3 serious injury (0 not specified); Quantity animals in listing; Fee in Malaysian ringgit; State code (`state_labels.csv`); VideoAmt and PhotoAmt counts; Name and Description free text. Full dictionary: `data/README.md`.
+
+## Appendix C. Evidence for the API, Docker and tests
+
+Screenshots from the author's Windows machine (December 6, 2026). Full set and index: `docs/evidence/README.md`.
+
+![Automated tests](../docs/evidence/01_pytest_12_passed.png){width=55%}
+
+**Figure C1.** `python -m pytest -q` with the API extras installed: 12 passed (7 core tests and 5 API tests).
+
+![API valid request](../docs/evidence/05_api_score_200.png){width=42%}
+
+**Figure C2.** `POST /score` for fictional listing demo-03 returns score 0.6783, priority High and review now, the same result as the command-line tool.
+
+![API invalid request](../docs/evidence/06_api_score_422.png){width=42%}
+
+**Figure C3.** The same request with `Type: 9` is rejected with HTTP 422 and a readable message.
+
+![Docker reload test](../docs/evidence/10_docker_load_and_test.png){width=60%}
+
+**Figure C4.** Inside the Docker container, the saved model reloads and reproduces the recorded predictions (`RESULT: PASS`).
+
+![Docker API](../docs/evidence/09_docker_run_health.png){width=60%}
+
+**Figure C5.** The containerised API answers `GET /health` with HTTP 200.

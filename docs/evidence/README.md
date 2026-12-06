@@ -13,3 +13,4 @@ Screenshots taken on the author's Windows machine (Python 3.13.5, Dec 6, 2026).
 | `07_docker_version.png` | Docker Desktop client and engine running |
 | `08_docker_build.png` | `docker build -t petfinder-api .` finished (7/7 steps) |
 | `09_docker_run_health.png` | `docker run --rm -p 8000:8000 petfinder-api`; `GET /health` returns 200 from inside the container |
+| `10_docker_load_and_test.png` | `docker run --rm petfinder-api python src/load_and_test.py`: the reload test passes inside the container |

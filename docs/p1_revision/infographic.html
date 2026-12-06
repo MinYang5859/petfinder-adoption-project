@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Decision trees: from survey research to adoption listings</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1d2433; background: #fff; }
+.page { width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.35in; display: flex; flex-direction: column; gap: 12px; }
+header { background: #1d3b6e; color: #fff; border-radius: 12px; padding: 16px 20px; display: flex; gap: 16px; align-items: center; }
+header h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+header p { margin: 4px 0 0; font-size: 11.5px; opacity: .9; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #1d3b6e; margin: 0 0 6px; display:flex; align-items:center; gap:6px;}
+.num { display:inline-flex; width:20px; height:20px; border-radius:50%; background:#257de0; color:#fff; font-size:11px; align-items:center; justify-content:center; }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding-top: 14px; }
+.timeline:before { content: ""; position: absolute; top: 20px; left: 3%; right: 3%; height: 3px; background: #c9d6ea; }
+.ev { position: relative; text-align: center; font-size: 9.6px; line-height: 1.3; }
+.ev .dot { width: 14px; height: 14px; border-radius: 50%; background: #257de0; border: 3px solid #fff; box-shadow: 0 0 0 2px #257de0; margin: 0 auto 6px; position: relative; z-index: 1; }
+.ev.me .dot { background: #f47230; box-shadow: 0 0 0 2px #f47230; }
+.ev b { display: block; font-size: 12px; color: #1d3b6e; }
+.ev sup, td sup, p sup, li sup { color: #257de0; font-weight: 700; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { border: 1px solid #dfe6f1; border-radius: 10px; padding: 11px 13px; font-size: 10.4px; line-height: 1.42; }
+.card ul { margin: 0; padding-left: 15px; } .card li { margin-bottom: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
+.stat { background: #f1f6fd; border-radius: 8px; padding: 7px; text-align: center; }
+.stat b { display: block; font-size: 18px; color: #1d3b6e; }
+.stat span { font-size: 9px; color: #4a5568; }
+.flow { display: flex; align-items: center; gap: 4px; font-size: 9.6px; text-align: center; margin-top: 4px; }
+.flow div.step { flex: 1; background: #f1f6fd; border-radius: 8px; padding: 6px 4px; }
+.flow .arr { color: #257de0; font-weight: 700; }
+.connect { background: #fff6ef; border-color: #f7cfb3; }
+.refs { font-size: 7.6px; line-height: 1.32; color: #4a5568; columns: 2; column-gap: 18px; }
+.refs p { margin: 0 0 2px; break-inside: avoid; }
+.foot { font-size: 8px; color: #8a94a6; display:flex; justify-content:space-between; }
+svg.ic { flex: none; }
+</style></head><body><div class="page">
+<header>
+  <svg class="ic" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+    <circle cx="27" cy="9" r="6" fill="#fff"/><circle cx="12" cy="30" r="6" fill="#9cc4f2"/><circle cx="42" cy="30" r="6" fill="#9cc4f2"/>
+    <circle cx="5" cy="48" r="4.5" fill="#f9b78f"/><circle cx="19" cy="48" r="4.5" fill="#f9b78f"/><circle cx="35" cy="48" r="4.5" fill="#f9b78f"/><circle cx="49" cy="48" r="4.5" fill="#f9b78f"/>
+    <path d="M27 15 L12 24 M27 15 L42 24 M12 36 L5 43.5 M12 36 L19 43.5 M42 36 L35 43.5 M42 36 L49 43.5" stroke="#fff" stroke-width="2"/>
+  </svg>
+  <div><h1>Supervised machine learning with decision trees</h1>
+  <p>Topic infographic · MSBA 265 Final Project · Min Yang · How a 1960s survey-analysis idea became a practical tool for deciding which pet adoption listings need attention first</p></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span> Origins and development</h2>
+  <div class="timeline">
+    <div class="ev"><div class="dot"></div><b>1963</b>AID: first regression-tree algorithm splits survey data into groups (Morgan &amp; Sonquist)<sup>1,2</sup></div>
+    <div class="ev"><div class="dot"></div><b>1984</b>CART book formalises classification &amp; regression trees and tree pruning (Breiman, Friedman, Olshen &amp; Stone)<sup>3</sup></div>
+    <div class="ev"><div class="dot"></div><b>1986</b>ID3 learns trees with information gain; medical diagnosis is a cited use (Quinlan)<sup>4</sup></div>
+    <div class="ev"><div class="dot"></div><b>2001</b>Random forests: many randomised trees vote, usually more accurate than one tree (Breiman)<sup>5</sup></div>
+    <div class="ev"><div class="dot"></div><b>2011</b>scikit-learn makes trees and forests free and easy to use in Python (Pedregosa et al.)<sup>6</sup></div>
+    <div class="ev"><div class="dot"></div><b>2016</b>Kaggle "Shelter Animal Outcomes" uses Austin Animal Center intake data<sup>7</sup></div>
+    <div class="ev me"><div class="dot"></div><b>2018–19</b>PetFinder.my Adoption Prediction: ~2,000 teams, RM 100,000 prizes<sup>8,9</sup> → this project's data</div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <h2><span class="num">2</span> Practical use</h2>
+    <ul>
+      <li><b>Public health &amp; medicine:</b> tree rules turn symptoms or risk factors into easy-to-follow screening steps<sup>4,10</sup>.</li>
+      <li><b>Survey &amp; social research:</b> segmenting respondents into groups with different outcomes was the original use of AID<sup>1</sup>.</li>
+      <li><b>Animal shelters:</b> researchers trained logistic regression, neural networks, gradient boosting and random forests to predict an animal's length of stay, then used the predictions to plan shelter placement<sup>11</sup>.</li>
+      <li><b>Pet adoption platforms:</b> PetFinder.my ran a public competition so that shelters and rescuers could find homes faster<sup>8</sup>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="num">3</span> Value and impact</h2>
+    <div class="stats">
+      <div class="stat"><b>5.8 M</b><span>dogs &amp; cats entered U.S. shelters and rescues in 2025<sup>12</sup></span></div>
+      <div class="stat"><b>4.2 M</b><span>were adopted in 2025<sup>12</sup></span></div>
+      <div class="stat"><b>Longer</b><span>stays for dogs, especially large dogs, over five years<sup>12</sup></span></div>
+    </div>
+    <ul>
+      <li><b>Benefit:</b> staff time is limited; a ranked list can point reviews at listings likely to wait longest. (Benefit is plausible, not yet measured – it needs a pilot.)</li>
+      <li><b>Costs &amp; risks:</b> single trees can overfit and hide correlated variables<sup>2</sup>; leaked test data made the 2019 winning PetFinder.my entry invalid<sup>13</sup> – evaluation design matters.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card connect">
+  <h2><span class="num">4</span> Connection to my project</h2>
+  <div class="flow">
+    <div class="step"><b>Listing data</b><br>14,993 labeled PetFinder.my profiles<sup>9</sup></div><div class="arr">→</div>
+    <div class="step"><b>Supervised target</b><br>AdoptionSpeed 0–4 (4 = not adopted after 100 days)</div><div class="arr">→</div>
+    <div class="step"><b>Trees &amp; forest</b><br>rules staff can read; forest for better ranking</div><div class="arr">→</div>
+    <div class="step"><b>Fair test</b><br>new rescuers held out (no leakage)</div><div class="arr">→</div>
+    <div class="step"><b>Decision</b><br>coordinator's weekly review list</div>
+  </div>
+  <p style="margin:7px 0 0">Why this topic fits: the question has a recorded, ordered outcome for every listing (a supervised problem), the inputs are mostly coded tabular fields that trees handle without heavy preparation, and a tree's if-then splits can be explained to rescue staff. The project starts with a shallow tree (P2) and compares it with a random forest for the final review list.</p>
+</div>
+
+<section class="refs">
+<p>1. Morgan, J. N., &amp; Sonquist, J. A. (1963). Problems in the analysis of survey data, and a proposal. <i>JASA, 58</i>(302), 415–434. doi:10.1080/01621459.1963.10500855</p>
+<p>2. Loh, W.-Y. (2014). Fifty years of classification and regression trees. <i>International Statistical Review, 82</i>(3), 329–348. pages.stat.wisc.edu/~loh/treeprogs/guide/LohISI14.pdf</p>
+<p>3. Breiman, L., Friedman, J. H., Olshen, R. A., &amp; Stone, C. J. (1984). <i>Classification and regression trees</i>. Wadsworth.</p>
+<p>4. Quinlan, J. R. (1986). Induction of decision trees. <i>Machine Learning, 1</i>, 81–106. doi:10.1007/BF00116251</p>
+<p>5. Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. doi:10.1023/A:1010933404324</p>
+<p>6. Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>JMLR, 12</i>, 2825–2830.</p>
+<p>7. Kaggle. (2016). <i>Shelter Animal Outcomes</i>. kaggle.com/competitions/shelter-animal-outcomes</p>
+<p>8. PetFinder.my. (n.d.). <i>Kaggle: Adoption Prediction</i>. petfinder.my/Kaggle</p>
+<p>9. PetFinder.my. (2018). <i>PetFinder.my adoption prediction</i> [Data set]. Kaggle. kaggle.com/competitions/petfinder-adoption-prediction</p>
+<p>10. Morgan, J. (2014). <i>Classification and regression tree analysis</i> (Technical Report No. 1). Boston University School of Public Health. bu.edu/sph/files/2014/05/MorganCART.pdf</p>
+<p>11. Bradley, J., &amp; Rajendran, S. (2021). Increasing adoption rates at animal shelters: a two-phase approach to predict length of stay and optimal shelter allocation. <i>BMC Veterinary Research, 17</i>, 70. doi:10.1186/s12917-020-02728-2</p>
+<p>12. ASPCA / Shelter Animals Count. (2026). <i>U.S. animal shelter statistics</i> and <i>2025 Annual Data Report</i> press release (Feb 4, 2026). aspca.org</p>
+<p>13. Vice. (2020). Data science community rocked by pet adoption contest cheating scandal. vice.com</p>
+</section>
+<div class="foot"><span>Icons and layout created for this project; no third-party images. Figures for 2025 are U.S. data; PetFinder.my is a Malaysian platform, so U.S. figures show scale, not local values.</span><span>Prepared Dec 2026</span></div>
+</div></body></html>

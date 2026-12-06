@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#fff;}
+svg text{font-family:Inter,"Helvetica Neue",Arial,sans-serif;}
+</style></head><body>
+<svg id="p" width="1400" height="560" viewBox="0 0 1400 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d3b6e"/></marker>
+ <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2561a"/></marker>
+</defs>
+<text x="20" y="34" font-size="22" font-weight="700" fill="#1d3b6e">PetFinder review list: from data to action and feedback</text>
+<!-- legend -->
+<rect x="900" y="16" width="26" height="18" rx="4" fill="#eef4fc" stroke="#257de0" stroke-width="2"/><text x="934" y="30" font-size="13" fill="#333">Completed (in repository)</text>
+<rect x="1130" y="16" width="26" height="18" rx="4" fill="#fff" stroke="#c2561a" stroke-width="2" stroke-dasharray="5 3"/><text x="1164" y="30" font-size="13" fill="#333">Planned (pilot)</text>
+
+<g id="row1" font-size="13" text-anchor="middle" fill="#1d2433">
+ <!-- 1 data -->
+ <rect x="20" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(115,108)"><ellipse cx="0" cy="-14" rx="22" ry="7" fill="#257de0"/><rect x="-22" y="-14" width="44" height="30" fill="#257de0"/><ellipse cx="0" cy="16" rx="22" ry="7" fill="#1d5fb0"/><ellipse cx="0" cy="-14" rx="22" ry="7" fill="#7fb2ef"/></g>
+ <text x="115" y="158" font-weight="700">Kaggle train.csv</text><text x="115" y="176">PetFinder.my listings</text><text x="115" y="194">14,993 rows</text>
+ <!-- 2 prepare -->
+ <rect x="250" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(345,108)" fill="#257de0"><circle r="17"/><circle r="7" fill="#eef4fc"/><g stroke="#257de0" stroke-width="7"><line x1="0" y1="-24" x2="0" y2="24"/><line x1="-24" y1="0" x2="24" y2="0"/><line x1="-17" y1="-17" x2="17" y2="17"/><line x1="17" y1="-17" x2="-17" y2="17"/></g><circle r="7" fill="#eef4fc"/></g>
+ <text x="345" y="158" font-weight="700">Python · pandas</text><text x="345" y="176">validate fields,</text><text x="345" y="194">3 profile features</text>
+ <!-- 3 split -->
+ <rect x="480" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(575,108)"><rect x="-30" y="-20" width="38" height="40" rx="4" fill="#257de0"/><rect x="14" y="-20" width="16" height="40" rx="4" fill="#f47230"/></g>
+ <text x="575" y="158" font-weight="700">Rescuer split</text><text x="575" y="176">80% rescuers train /</text><text x="575" y="194">20% new rescuers test</text>
+ <!-- 4 model -->
+ <rect x="710" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(805,106)"><g fill="#00a888"><circle cx="-16" cy="-6" r="13"/><circle cx="16" cy="-6" r="13"/><circle cx="0" cy="-16" r="13"/></g><rect x="-3" y="2" width="6" height="22" fill="#7a5230"/></g>
+ <text x="805" y="158" font-weight="700">scikit-learn</text><text x="805" y="176">Random Forest pipeline,</text><text x="805" y="194">tuned with GroupKFold</text>
+ <!-- 5 evaluate -->
+ <rect x="940" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(1035,108)"><rect x="-26" y="2" width="12" height="20" fill="#9a9a9a"/><rect x="-8" y="-8" width="12" height="30" fill="#f47230"/><rect x="10" y="-22" width="12" height="44" fill="#257de0"/></g>
+ <text x="1035" y="158" font-weight="700">Evaluate</text><text x="1035" y="176">vs baseline, P2 tree,</text><text x="1035" y="194">simple rule</text>
+ <!-- 6 artifact -->
+ <rect x="1170" y="70" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(1265,108)"><rect x="-22" y="-22" width="44" height="44" rx="5" fill="#1d3b6e"/><rect x="-13" y="-22" width="26" height="15" fill="#c9d6ea"/><rect x="-14" y="4" width="28" height="14" rx="2" fill="#fff"/></g>
+ <text x="1265" y="158" font-weight="700">joblib artifact</text><text x="1265" y="176">model + model card,</text><text x="1265" y="194">reload test PASS</text>
+</g>
+<g stroke="#1d3b6e" stroke-width="2.5" marker-end="url(#a)">
+ <line x1="210" y1="145" x2="246" y2="145"/><line x1="440" y1="145" x2="476" y2="145"/><line x1="670" y1="145" x2="706" y2="145"/><line x1="900" y1="145" x2="936" y2="145"/><line x1="1130" y1="145" x2="1166" y2="145"/>
+ <path d="M1265 220 L1265 262 L1265 300" fill="none"/>
+</g>
+
+<g font-size="13" text-anchor="middle" fill="#1d2433">
+ <!-- 7 score (completed) -->
+ <rect x="1170" y="305" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(1265,343)" fill="#257de0"><rect x="-22" y="-24" width="44" height="48" rx="4" fill="#fff" stroke="#257de0" stroke-width="3"/><rect x="-14" y="-14" width="28" height="4"/><rect x="-14" y="-4" width="28" height="4"/><rect x="-14" y="6" width="18" height="4" fill="#f47230"/></g>
+ <text x="1265" y="393" font-weight="700">score_listings.py</text><text x="1265" y="411">ranked review list,</text><text x="1265" y="429">top N marked + checklist</text>
+ <!-- 8 coordinator (planned) -->
+ <rect x="940" y="305" width="190" height="150" rx="12" fill="#fff" stroke="#c2561a" stroke-width="2" stroke-dasharray="7 4"/>
+ <g transform="translate(1035,343)" fill="#c2561a"><circle cy="-10" r="11"/><path d="M-20 24 Q-20 2 0 2 Q20 2 20 24 Z"/></g>
+ <text x="1035" y="393" font-weight="700">Rescue coordinator</text><text x="1035" y="411">reviews N listings</text><text x="1035" y="429">per week</text>
+ <!-- 9 decision (planned) -->
+ <rect x="710" y="305" width="190" height="150" rx="12" fill="#fff" stroke="#c2561a" stroke-width="2" stroke-dasharray="7 4"/>
+ <g transform="translate(805,343)"><circle r="22" fill="#c2561a"/><path d="M-10 0 L-3 8 L11 -8" stroke="#fff" stroke-width="4" fill="none"/></g>
+ <text x="805" y="393" font-weight="700">Decision</text><text x="805" y="411">update photos / text,</text><text x="805" y="429">promote, or leave as is</text>
+ <!-- 10 outcome (planned) -->
+ <rect x="480" y="305" width="190" height="150" rx="12" fill="#fff" stroke="#c2561a" stroke-width="2" stroke-dasharray="7 4"/>
+ <g transform="translate(575,343)" fill="#c2561a"><rect x="-20" y="-22" width="40" height="44" rx="4" fill="#fff" stroke="#c2561a" stroke-width="3"/><path d="M-12 -8 L12 -8 M-12 2 L12 2 M-12 12 L4 12" stroke="#c2561a" stroke-width="3"/></g>
+ <text x="575" y="393" font-weight="700">Outcome log</text><text x="575" y="411">action taken, staff time,</text><text x="575" y="429">days to adoption</text>
+ <!-- 11 monitor (completed) -->
+ <rect x="250" y="305" width="190" height="150" rx="12" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+ <g transform="translate(345,343)"><rect x="-26" y="-20" width="52" height="34" rx="4" fill="#1d3b6e"/><path d="M-18 4 L-8 -6 L2 2 L16 -12" stroke="#7fe0c8" stroke-width="3" fill="none"/><rect x="-6" y="14" width="12" height="8" fill="#1d3b6e"/></g>
+ <text x="345" y="393" font-weight="700">monitor.py (MLOps)</text><text x="345" y="411">drift (PSI) + recall check</text><text x="345" y="429">OK / WATCH / INVESTIGATE</text>
+ <!-- 12 retrain (planned) -->
+ <rect x="20" y="305" width="190" height="150" rx="12" fill="#fff" stroke="#c2561a" stroke-width="2" stroke-dasharray="7 4"/>
+ <g transform="translate(115,343)"><path d="M-16 -10 A20 20 0 1 1 -18 10" stroke="#c2561a" stroke-width="5" fill="none"/><path d="M-26 -16 L-14 -14 L-18 -2 Z" fill="#c2561a"/></g>
+ <text x="115" y="393" font-weight="700">Retrain</text><text x="115" y="411">when INVESTIGATE or</text><text x="115" y="429">new labeled data arrive</text>
+</g>
+<g stroke="#1d3b6e" stroke-width="2.5" marker-end="url(#a)">
+ <line x1="1170" y1="380" x2="1134" y2="380"/><line x1="940" y1="380" x2="904" y2="380"/><line x1="710" y1="380" x2="674" y2="380"/><line x1="480" y1="380" x2="444" y2="380"/><line x1="250" y1="380" x2="214" y2="380"/>
+</g>
+<!-- feedback loop back to data -->
+<path d="M115 305 L115 224" stroke="#c2561a" stroke-width="2.5" stroke-dasharray="7 4" fill="none" marker-end="url(#ag)"/>
+<text x="124" y="270" font-size="12" fill="#c2561a">feedback: refresh data</text>
+<!-- optional API -->
+<rect x="1130" y="478" width="250" height="54" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+<text x="1265" y="500" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d2433">Optional: FastAPI /score + Docker</text>
+<text x="1265" y="518" font-size="12" text-anchor="middle" fill="#555">same scoring code; tested + Docker run</text>
+<line x1="1265" y1="455" x2="1265" y2="476" stroke="#257de0" stroke-width="2"/>
+<text x="20" y="530" font-size="12" fill="#666">Icons created for this project (no third-party images). Tools: Python 3.13, pandas, scikit-learn 1.9.1, joblib 1.6.0. Steps with solid blue borders run from the repository today; dashed orange steps are the proposed staff pilot.</text>
+</svg></body></html>

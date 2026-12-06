@@ -17,23 +17,23 @@ h2 { font-size:13px; color:#1d3b6e; margin:16px 0 6px; }
 <table>
 <tr><th>Course topic</th><th>Realistic example (organization and data)</th><th>What they could learn or do with the result</th></tr>
 <tr class="sel"><td>Supervised machine learning<br><span style="font-weight:400;color:#c2561a">← selected for the project</span></td>
-<td>A rescue network uses past adoption listings (pet age, type, photos, fee, health details) with the recorded adoption-speed category as the label and trains a classifier.</td>
-<td>Rank this week's new listings by their chance of waiting more than 100 days so a coordinator reviews the riskiest listings first instead of reviewing in posting order. A retailer could use the same approach to predict which orders will be returned.</td></tr>
+<td>An animal rescue centre uses its past adoption listings – age, type, photos, adoption fee and health information – with the recorded adoption-speed category (how many days until adoption) as the label to train a classifier.</td>
+<td>Sort the pets added each week from the highest to the lowest chance of waiting more than 100 days, so foster coordinators can decide, by risk level, the order and details of each pet's adoption listing. A retailer could use the same method to predict which orders are likely to be returned.</td></tr>
 <tr><td>Unsupervised machine learning</td>
-<td>The same network clusters its adopters by the kinds of pets they chose, distance travelled and time to decision; a bank could cluster transactions to spot unusual ones.</td>
-<td>Discover adopter groups (e.g., "first-time cat adopters near the city") and tailor outreach for each group; flag atypical listings or transactions for a manual check.</td></tr>
+<td>The same rescue centre groups adopters by their choices – the type of pet, the travel distance to the adoption location, and how long they took to decide. A financial institution screening for fraud or speculative activity could cluster transactions in the same way to find unusual ones.</td>
+<td>Describe each adopter group with traits that can serve as segment labels – where they live, whether they have had pets before, and whether they have cared for the same kind of animal – then tailor promotion and contact methods for each target audience. Unusual listings or transactions can be flagged for staff to check.</td></tr>
 <tr><td>Dimensionality reduction</td>
-<td>A shelter collects 30+ behaviour-assessment scores per dog. PCA reduces them to two or three summary scores; a store could do the same with dozens of product-sales measures.</td>
-<td>Plot every dog on a simple map ("energy" vs. "sociability") to match dogs with suitable homes, and explain which original scores each summary keeps or loses.</td></tr>
+<td>Each dog is rated on 30+ behaviour-assessment scores, and PCA combines them into two or three overall scores. A business could apply the same method to dozens of product-sales measures.</td>
+<td>Use "energy" and "social friendliness" as the two axes and place every dog on one easy-to-read chart, helping adopters find a dog that suits their household. The chart can also show which original scores each summary keeps and which information it leaves out.</td></tr>
 <tr><td>Natural language processing (NLP)</td>
-<td>Classify the free-text "Description" of listings, or a support team's incoming emails, into themes such as health needs, behaviour notes and logistics.</td>
-<td>See which themes appear in slow-adoption listings and give rescuers a writing checklist; route support emails to the right team automatically.</td></tr>
+<td>Classify the free-text "Description" of adoption listings, or the emails a support team receives, into themes such as health needs, behaviour notes and pick-up arrangements.</td>
+<td>See which themes appear in listings that waited longer before adoption, and give rescue staff a writing checklist for adoption profiles. A support team could also route each email to the right team automatically.</td></tr>
 <tr><td>Semantic or sentiment analysis</td>
-<td>Score the tone of adopter follow-up surveys or public product reviews (positive / neutral / negative), noting sarcasm and mixed opinions as error sources.</td>
-<td>Find adoptions at risk of being returned (negative follow-ups) so staff can offer support early; a manufacturer could prioritise the product issues with the most negative reviews.</td></tr>
+<td>Analyse post-adoption follow-up surveys or public product reviews, label the tone as positive, neutral or negative, and flag sarcasm and replies that mix positive and negative opinions, because such sentences can be misclassified.</td>
+<td>Use negative replies to identify adoptions that may be returned, so help can be offered early. A manufacturer could likewise give a higher priority to the product problems with the most negative reviews.</td></tr>
 <tr><td>Social media / digital channel analytics</td>
-<td>Use the platform's own page-insights export (reach, shares, saves, time posted) for a rescue's adoption posts; a café could analyse its campaign posts the same way.</td>
-<td>Decide when to post and which content formats (short video vs. photo album) get the most reach per post, then compare reach with adoption enquiries.</td></tr>
+<td>Use the page-insights data compiled by the social media platform to analyse a rescue's adoption posts, including reach, shares, saves and posting time. A café could analyse its marketing-campaign posts the same way.</td>
+<td>Decide when to post and which content formats (for example, short video vs. photo album) get the most reach per post, then compare reach with adoption enquiries.</td></tr>
 </table>
 <div class="note"><b>Why supervised learning was chosen.</b> The PetFinder.my data already contains the outcome I want to predict (AdoptionSpeed) for 14,993 listings, the inputs are available when a listing is posted, and the stakeholder decision – which listings a coordinator reviews first – needs a prediction for each new listing. The other topics either need data I do not have permission to collect (adopter surveys, social-media exports) or answer a different question (grouping or summarising rather than predicting).</div>
 <h2>Selected focus</h2>

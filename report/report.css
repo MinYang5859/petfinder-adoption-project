@@ -1,0 +1,17 @@
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color:#1d2433; max-width: 7.2in; margin: 0 auto; font-size: 11pt; line-height: 1.5; padding: 0.3in 0.1in; }
+header { border-bottom: 3px solid #1d3b6e; margin-bottom: 18px; padding-bottom: 8px; }
+h1.title { color:#1d3b6e; font-size: 22pt; margin: 0 0 4px; line-height:1.2; }
+p.subtitle { font-size: 13pt; color:#257de0; margin: 0 0 6px; font-weight:600; }
+p.author, p.date { margin: 0; color:#4a5568; font-size: 10pt; }
+h2 { color:#1d3b6e; font-size: 15pt; border-bottom: 1px solid #dfe6f1; padding-bottom: 3px; margin-top: 22px; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 8px 0 12px; break-inside: avoid; table-layout: auto; }
+th { background:#1d3b6e; color:#fff; padding:5px 6px; text-align:left; }
+td { border-bottom:1px solid #dfe6f1; padding:5px 6px; vertical-align: top; }
+td:first-child { min-width: 1.3in; }
+td code { overflow-wrap: anywhere; word-break: break-word; }
+figure { margin: 12px 0 4px; text-align:center; break-inside: avoid; }
+figure img { max-width: 100%; }
+code { font-size: 9pt; background:#f1f6fd; padding: 0 3px; border-radius:3px; }
+a { color:#1d5fb0; word-break: break-word; }
+@page { size: Letter; margin: 0.6in 0.6in 0.65in; }
+@media print { body { padding:0; max-width:none; } }

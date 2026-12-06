@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>P1 revision: topic examples</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.65in; }
+body { font-family: "Inter","Helvetica Neue",Arial,sans-serif; color:#1d2433; font-size:10.6px; line-height:1.45; margin:0; }
+h1 { font-size:19px; color:#1d3b6e; margin:0 0 2px; }
+.sub { color:#4a5568; margin:0 0 12px; }
+table { width:100%; border-collapse:collapse; }
+th { background:#1d3b6e; color:#fff; text-align:left; padding:6px 7px; font-size:10px; }
+td { border-bottom:1px solid #dfe6f1; padding:7px; vertical-align:top; }
+td:first-child { font-weight:700; color:#1d3b6e; width:17%; }
+tr.sel td { background:#fff6ef; }
+.note { margin-top:12px; padding:9px 11px; background:#f1f6fd; border-radius:8px; }
+h2 { font-size:13px; color:#1d3b6e; margin:16px 0 6px; }
+</style></head><body>
+<h1>P1 revision – Topic exploration: one realistic example per course topic</h1>
+<p class="sub">Min Yang · MSBA 265 Final Project · Added in the final delivery to address P1 feedback ("required examples across the course topics … were not located"). Examples are written in my own words; each names the decision the analysis would support.</p>
+<table>
+<tr><th>Course topic</th><th>Realistic example (organization and data)</th><th>What they could learn or do with the result</th></tr>
+<tr class="sel"><td>Supervised machine learning<br><span style="font-weight:400;color:#c2561a">← selected for the project</span></td>
+<td>A rescue network uses past adoption listings (pet age, type, photos, fee, health details) with the recorded adoption-speed category as the label and trains a classifier.</td>
+<td>Rank this week's new listings by their chance of waiting more than 100 days so a coordinator reviews the riskiest listings first instead of reviewing in posting order. A retailer could use the same approach to predict which orders will be returned.</td></tr>
+<tr><td>Unsupervised machine learning</td>
+<td>The same network clusters its adopters by the kinds of pets they chose, distance travelled and time to decision; a bank could cluster transactions to spot unusual ones.</td>
+<td>Discover adopter groups (e.g., "first-time cat adopters near the city") and tailor outreach for each group; flag atypical listings or transactions for a manual check.</td></tr>
+<tr><td>Dimensionality reduction</td>
+<td>A shelter collects 30+ behaviour-assessment scores per dog. PCA reduces them to two or three summary scores; a store could do the same with dozens of product-sales measures.</td>
+<td>Plot every dog on a simple map ("energy" vs. "sociability") to match dogs with suitable homes, and explain which original scores each summary keeps or loses.</td></tr>
+<tr><td>Natural language processing (NLP)</td>
+<td>Classify the free-text "Description" of listings, or a support team's incoming emails, into themes such as health needs, behaviour notes and logistics.</td>
+<td>See which themes appear in slow-adoption listings and give rescuers a writing checklist; route support emails to the right team automatically.</td></tr>
+<tr><td>Semantic or sentiment analysis</td>
+<td>Score the tone of adopter follow-up surveys or public product reviews (positive / neutral / negative), noting sarcasm and mixed opinions as error sources.</td>
+<td>Find adoptions at risk of being returned (negative follow-ups) so staff can offer support early; a manufacturer could prioritise the product issues with the most negative reviews.</td></tr>
+<tr><td>Social media / digital channel analytics</td>
+<td>Use the platform's own page-insights export (reach, shares, saves, time posted) for a rescue's adoption posts; a café could analyse its campaign posts the same way.</td>
+<td>Decide when to post and which content formats (short video vs. photo album) get the most reach per post, then compare reach with adoption enquiries.</td></tr>
+</table>
+<div class="note"><b>Why supervised learning was chosen.</b> The PetFinder.my data already contains the outcome I want to predict (AdoptionSpeed) for 14,993 listings, the inputs are available when a listing is posted, and the stakeholder decision – which listings a coordinator reviews first – needs a prediction for each new listing. The other topics either need data I do not have permission to collect (adopter surveys, social-media exports) or answer a different question (grouping or summarising rather than predicting).</div>
+<h2>Selected focus</h2>
+<p><b>Problem:</b> rescue staff cannot review every listing each week. <b>Intended user:</b> a rescue coordinator. <b>Data:</b> PetFinder.my Adoption Prediction (Kaggle). <b>Method:</b> decision tree (P2) and random forest (final), compared with a majority-class baseline and a simple non-model rule. <b>Action supported:</b> a fixed-size weekly review list. <b>Success measure:</b> share of long-wait (class 4) listings that land on the review list at the same workload, compared with the alternatives.</p>
+</body></html>

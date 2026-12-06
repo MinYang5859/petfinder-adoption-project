@@ -1,345 +1,191 @@
-# PetFinder.my Adoption Prediction
+# PetFinder.my Adoption Prediction — Which listings should rescue staff review first?
 
-This MSBA 265 project uses historical PetFinder.my listings to study pet adoption speed. P1 explores the relationship between adoption speed and listing characteristics. P2 compares a Decision Tree with a majority-class baseline and demonstrates how to save and reload the fitted model.
+MSBA 265 Final Project · Min Yang · University of the Pacific
 
-## Project Questions
+A rescue coordinator can only review some adoption listings each week. This project
+ranks listings by their estimated chance of **still being unadopted after 100 days**
+and turns that ranking into a weekly review list. On listings from 1,119 rescuers the
+model never saw, reviewing the top 20% of listings catches **286 of 705 long-wait
+listings (40.6%)**, versus 222 for the P2 Decision Tree, 199 for a "fewest photos,
+oldest pet" rule and about 141 for random review.
 
-- **P1:** How does adoption speed vary by pet type, age, adoption fee, and number of photos?
-- **P2:** How well can a Decision Tree using those four features predict adoption speed for listings from rescuers held out of training? What would its predictions mean for staff who review listings at risk of remaining unadopted?
+| Deliverable | Location |
+|---|---|
+| Final report (PDF / HTML) | `report/final_report.pdf`, `report/final_report.html` |
+| Stakeholder PowerPoint | `presentation/final_stakeholder_presentation.pptx` |
+| Source code | `src/` (package `src/petfinder/` + 4 scripts), `tests/` |
+| Saved model + model card | `artifacts/model.joblib`, `artifacts/model_card.json` |
+| Data provenance and dictionary | `data/README.md`, fictional sample in `data/sample/` |
+| P1 revision: topic examples + infographic | `docs/p1_revision/p1_revision_topic_examples_and_infographic.pdf` |
+| Feedback and revision log | `docs/feedback_revision_log.md` (also report Appendix A) |
+| P1 exploratory notebook | `notebooks/01_p1_initial_eda.ipynb` |
 
-## Repository Structure
+## Quick start (all commands run from the repository root)
 
-The tree below shows the main files used to run and review the analysis.
+Tested on the author's Windows machine (Python 3.13.5, cmd in VS Code) and on Linux (Python 3.13).
+Use Python 3.13 if another version fails to install.
 
-```text
-petfinder-adoption-project/
-├── artifacts/
-│   └── p2_decision_tree.joblib
-├── data/
-│   └── raw/
-│       └── .gitkeep
-├── figures/
-│   ├── adoption_speed_distribution.png
-│   ├── adoption_speed_by_pet_type.png
-│   ├── adoption_speed_by_age_group.png
-│   ├── adoption_speed_by_fee_group.png
-│   ├── adoption_speed_by_photo_group.png
-│   └── p2_decision_tree_confusion_matrix.png
-├── notebooks/
-│   └── 01_p1_initial_eda.ipynb
-├── P1/
-│   └── 01_p1_initial_eda.html
-├── P2/
-│   ├── p2_baseline.py
-│   ├── p2_load_model.py
-│   ├── p2_report.md
-│   └── p2_stakeholder_presentation.pptx
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
-
-The P1 HTML export provides a browser-readable copy of the exploratory analysis. The P2 report explains the model, evaluation, and proposed staff review process.
-
-## Setup and Reproduction
-
-For P2 validation, complete Steps 1–4, [reload the supplied model](#reload-the-saved-model), [download the data](#get-the-data), and [train and evaluate](#train-and-evaluate). Follow the [P2 checklist](#p2-peer-validation-checklist) to record your results. The P1 notebook has its own instructions below.
-
-You will need Git and Python. The reference run used Windows and Python 3.13.5. You can start with another installed Python version and use the dependency and import checks below to see whether it works for your platform. If installation fails for your version, try Python 3.13 in a fresh environment. Record the OS and Python version you actually test.
-
-### 1. Open the repository
-
-Choose the instructions that match what you already have.
-
-**If this is your first clone**, open a terminal in the folder where you want to put the project. Run these two lines:
-
+### 1. Get the code
 ```text
 git clone https://github.com/MinYang5859/petfinder-adoption-project.git
 cd petfinder-adoption-project
-```
-
-**If you already cloned the project**, open your existing project folder in VS Code and open a terminal there. If your terminal is in the parent folder and you used the default clone name, run this command:
-
-```text
-cd petfinder-adoption-project
-```
-
-If you are already inside the project folder, continue with the checks below. If you chose a different folder name when cloning, open that existing folder in VS Code.
-
-**Check your location and version** from inside the project:
-
-```text
-git rev-parse --show-toplevel
 git log -1 --oneline
 ```
+Record the commit ID. Every command below assumes your terminal is in this folder
+(the one that contains `README.md` and `requirements.txt`).
 
-The first command should display the folder containing README.md and requirements.txt. Use that folder for all remaining commands. Record the commit ID from the second command.
+### 2. Create the environment and install dependencies
 
-- If you are on main and need the latest published version, run `git pull --ff-only origin main` and check the commit again.
-- If you were assigned a specific commit, run `git fetch origin`, then `git checkout COMMIT_ID`, replacing `COMMIT_ID` with the assigned ID. Check the commit again. A detached HEAD message is normal for this checkout.
-- If Git stops because of local edits, leave the existing copy in place and use the first-clone instructions from a different parent folder.
+| Step | Windows (PowerShell or cmd) | macOS / Linux |
+|---|---|---|
+| Create | `py -m venv .venv` | `python3 -m venv .venv` |
+| Install | `.venv\Scripts\python -m pip install -r requirements.txt` | `.venv/bin/python -m pip install -r requirements.txt` |
+| Check | `.venv\Scripts\python -c "import sklearn, joblib; print(sklearn.__version__, joblib.__version__)"` | `.venv/bin/python -c "import sklearn, joblib; print(sklearn.__version__, joblib.__version__)"` |
 
-### 2. Create the project environment
+Expected check output: `1.9.1 1.6.0`. The saved model must be loaded with scikit-learn 1.9.1.
 
-If this clone already has a working .venv, skip creation and go to Step 3.
+To keep commands short you may activate the environment (`.venv\Scripts\Activate.ps1`,
+`.venv\Scripts\activate.bat`, or `source .venv/bin/activate`) and then type `python`.
+The tables below show the full interpreter path so they work without activation;
+on macOS/Linux replace `.venv\Scripts\python` with `.venv/bin/python`.
 
-**Windows (PowerShell or Command Prompt)**
+### 3. Verify the saved model (no Kaggle data needed)
+```text
+.venv\Scripts\python src/load_and_test.py
+.venv\Scripts\python -m pytest -q
+```
+Expected: the table of 8 fictional listings with predicted classes `[4, 1, 4, 4, 1, 3, 4, 4]`,
+then `RESULT: PASS - reloaded model matches the saved run`; pytest reports `7 passed, 1 skipped`
+(the skipped file holds the optional API tests; with `requirements-api.txt` installed it reports `12 passed`).
+
+### 4. Try the product: a weekly review list
+```text
+.venv\Scripts\python src/score_listings.py data/sample/example_listings.csv --capacity 3
+```
+Expected: listings ranked by `long_wait_score`; `demo-03`, `demo-04` and `demo-08` are
+marked `review_now=True`; output saved to `outputs/review_list.csv`. Any CSV with the
+columns in `data/README.md` can be scored the same way.
+
+### 5. Retrain and reproduce every number (needs Kaggle data)
+Download `train.csv` as described in `data/README.md` and place it at `data/raw/train.csv`.
+```text
+.venv\Scripts\python src/train.py
+.venv\Scripts\python src/load_and_test.py
+.venv\Scripts\python src/monitor.py --demo
+```
+`train.py` takes about 1–2 minutes and is deterministic (`random_state=42`). Expected key lines:
 
 ```text
-py -m venv .venv
+Listings: 14,993 | train 12,464 | test 2,529 | shared rescuers: 0
+Selected by cross-validation: Random Forest (expanded)
+      P2 Decision Tree (4 features)    0.3440    0.2409 0.2201         0.3149            0.4387
+           Random Forest (expanded)    0.3749    0.2690 0.3133         0.4057            0.5652
+Sample predictions: [4, 1, 4, 4, 1, 3, 4, 4]
 ```
+It rewrites `artifacts/` (model, model card, monitoring reference), `outputs/`
+(metrics, comparison, subgroup and importance tables) and `figures/final_*.png`.
+`monitor.py --demo` should print `[OK] heldout_rescuers` and `[INVESTIGATE] simulated_shift`.
 
-If Windows cannot find the launcher, check that `python --version` works and run `python -m venv .venv` instead.
+### Expected held-out results
 
-**macOS or Linux**
+| Approach | Accuracy | Macro F1 | QWK | Long-wait listings caught at 20% review |
+|---|---:|---:|---:|---:|
+| Majority baseline | 27.88% | 0.0872 | 0.0000 | — |
+| Simple rule (fewest photos, oldest) | — | — | — | 199 of 705 (28.2%) |
+| P2 Decision Tree (4 features) | 34.40% | 0.2409 | 0.2201 | 222 of 705 (31.5%) |
+| Decision Tree (expanded) | 35.55% | 0.2522 | 0.3071 | 267 of 705 (37.9%) |
+| **Random Forest (expanded, final)** | **37.49%** | **0.2690** | **0.3133** | **286 of 705 (40.6%)** |
 
-```sh
-python3 -m venv .venv
-```
-
-A virtual environment created successfully may produce no terminal output. Keep running commands from the repository root.
-
-### 3. Activate the environment and verify it
-
-Open the terminal in the repository root. Run only the block matching your shell. In VS Code, use the dropdown beside the terminal **+** button to choose a shell.
-
-**Windows PowerShell** (the prompt usually starts with PS)
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-If PowerShell says script execution is disabled, open a **Command Prompt** terminal using the VS Code dropdown and run the cmd block below. From PowerShell, you can also run the following command to open an activated cmd session in the same folder. Continue in that session. Type exit to return to PowerShell.
-
+## Repository layout
 ```text
-cmd /k ".venv\Scripts\activate.bat"
+petfinder-adoption-project/
+├── README.md, requirements.txt, requirements-api.txt, Dockerfile
+├── src/
+│   ├── petfinder/            reusable package
+│   │   ├── config.py         paths, feature lists, constants (change settings here)
+│   │   ├── data.py           load, validate, rescuer-grouped split
+│   │   ├── features.py       feature preparation used inside the saved pipeline
+│   │   ├── models.py         candidate pipelines and tuning grids
+│   │   ├── evaluation.py     5-class metrics, review-list metrics, bootstrap, subgroups
+│   │   ├── scoring.py        ranked review list (product logic)
+│   │   ├── monitoring.py     drift (PSI) and quality checks
+│   │   ├── figures.py        report figures
+│   │   └── service.py        logic behind the optional API
+│   ├── train.py              train / compare / save
+│   ├── load_and_test.py      fresh-process reload test
+│   ├── score_listings.py     weekly review list
+│   └── monitor.py            MLOps check
+├── tests/                    7 core tests (no Kaggle data needed) + 5 optional API tests
+├── artifacts/                model.joblib, model_card.json, reference_profile.json
+├── data/README.md            source, access, dictionary;  data/sample/ fictional rows;  data/raw/ (git-ignored)
+├── outputs/                  metrics.json, model_comparison.csv, subgroup_check.csv, feature_importance.csv, monitoring/
+├── figures/                  P1 EDA figures + final_*.png
+├── notebooks/01_p1_initial_eda.ipynb
+├── report/                   final_report.md/.html/.pdf, build_report.py
+├── presentation/             final_stakeholder_presentation.pptx
+├── docs/                     p1_revision/, diagrams/, evidence/, feedback_revision_log.md, build_docs.py
+└── api/app.py                optional FastAPI service
 ```
 
-**Windows Command Prompt (cmd)**
+## P1 notebook
+Place all four Kaggle CSVs in `data/raw/`, open `notebooks/01_p1_initial_eda.ipynb` in
+VS Code or Jupyter, select the `.venv` kernel and Run All. Expected: 14,993 rows, zero
+missing `AgeGroup`/`FeeGroup`/`PhotoGroup` values, and five figure checks returning `True`.
+If the kernel is missing: `.venv\Scripts\python -m ipykernel install --user --name petfinder --display-name "Python (PetFinder)"`.
 
-```cmd
-.venv\Scripts\activate.bat
-```
+## Optional extensions (bonus)
+- **MLOps monitoring — verified.** `src/monitor.py` (see step 5). Status rules: PSI 0.10–0.25 or
+  flag-rate change > 5 points → WATCH; PSI > 0.25, schema errors, or review-list recall more than
+  10 points below the held-out value → INVESTIGATE (check the data feed, then retrain). Each run is
+  appended to `outputs/monitoring/monitoring_log.csv`.
+- **FastAPI — verified.** `.venv\Scripts\python -m pip install -r requirements-api.txt`, then
+  `.venv\Scripts\python -m uvicorn api.app:app --port 8000` and open http://127.0.0.1:8000/docs.
+  `GET /health` returns `{"status":"ok","model":"Random Forest (expanded)"}`; `POST /score` with
+  `{"listings": [...], "capacity": 2}` returns the ranked list; an invalid code such as `"Type": 9`
+  returns HTTP 422. `tests/test_api.py` checks all of this (`12 passed` with the extras installed).
+  Stop the server with Ctrl+C.
+- **Docker — verified.** Start Docker Desktop, then `docker build -t petfinder-api .` (note the final
+  dot) and `docker run --rm -p 8000:8000 petfinder-api`; open http://127.0.0.1:8000/health.
+- Screenshots of these checks: `docs/evidence/` (index in `docs/evidence/README.md`).
 
-**macOS or Linux (Bash or Zsh)**
+## Rebuilding the documents
+- P1 revision PDFs and diagram PNGs: `python docs/build_docs.py` (needs Chrome or Edge and `pip install pypdf`).
+  Edit only the `.html` sources in `docs/`, save, then rerun; the script overwrites every output and checks page counts.
+- Final report: `python report/build_report.py` (see `report/`).
 
-```sh
-source .venv/bin/activate
-```
-
-After activation, the prompt usually starts with (.venv). Prompt appearance can vary. Run this check in the same terminal:
-
-```text
-python -c "import sys; print(sys.executable); print('Virtual environment:', sys.prefix != sys.base_prefix)"
-```
-
-The executable should be inside this clone's .venv and the last line should be Virtual environment: True. If the command points elsewhere, check that you used the activation block for your actual shell. PowerShell and cmd use different activation scripts. If the activation file is missing, confirm that you are in the repository root and repeat Step 2.
-
-Activation applies to the current terminal. Repeat this step after opening a new terminal. If your shell cannot activate the environment, the explicit interpreter commands in the following sections can still run the project.
-
-### 4. Install and verify dependencies
-
-The commands below call the project's Python directly. Start with the first command for your platform and continue only when it succeeds and shows an executable inside this clone's `.venv`. These commands work in the activated terminal and also work if your shell cannot activate the environment.
-
-**Windows (PowerShell or Command Prompt)**
-
-```text
-.\.venv\Scripts\python.exe -c "import sys; print(sys.version); print(sys.executable); assert sys.prefix != sys.base_prefix"
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -c "import numpy, pandas, matplotlib, seaborn, sklearn, joblib, ipykernel; print('scikit-learn', sklearn.__version__); print('joblib', joblib.__version__); print('Imports OK')"
-```
-
-**macOS or Linux**
-
-```sh
-./.venv/bin/python -c "import sys; print(sys.version); print(sys.executable); assert sys.prefix != sys.base_prefix"
-./.venv/bin/python -m pip install -r requirements.txt
-./.venv/bin/python -c "import numpy, pandas, matplotlib, seaborn, sklearn, joblib, ipykernel; print('scikit-learn', sklearn.__version__); print('joblib', joblib.__version__); print('Imports OK')"
-```
-
-Expect `Imports OK`, scikit-learn 1.9.1, and joblib 1.6.0. If the executable is missing, check that `requirements.txt` is visible in your current folder and rerun Step 2. If pip fails, use the troubleshooting table below before continuing.
-
-## Get the Data
-
-Start with **Reload the saved model** in the P2 section below. It can run before downloading the dataset.
-
-To retrain or run P1, open the [Kaggle competition data page](https://www.kaggle.com/competitions/petfinder-adoption-prediction/data). Sign in, join or accept the rules if prompted, and download and extract the competition data. If extraction creates nested folders, locate the CSVs inside them and copy the files directly into your clone's `data/raw/` directory.
-
-| Task | Required files |
+## Checkpoint history
+| Checkpoint | Permanent link |
 |---|---|
-| Reload the model supplied with the repository | `artifacts/p2_decision_tree.joblib` |
-| Train and evaluate P2 | `data/raw/train.csv` |
-| Run the P1 notebook | `train.csv`, `breed_labels.csv`, `color_labels.csv`, and `state_labels.csv` in `data/raw/` |
+| P1 submission (Nov 4) | https://github.com/MinYang5859/petfinder-adoption-project/tree/p1-submission |
+| P2 version reviewed by the instructor | https://github.com/MinYang5859/petfinder-adoption-project/tree/p2-reviewed |
+| Final delivery | https://github.com/MinYang5859/petfinder-adoption-project/tree/final-delivery |
 
-Use the labeled `train.csv`. The script splits this file into training and test sets. Check the file names in your file browser. Keep the Kaggle CSVs local.
+How P1 and P2 feedback was addressed: `docs/feedback_revision_log.md`.
 
-## P1 — Exploratory Data Analysis
+## Peer validation checklist
+- [ ] Clone, record the commit ID, create `.venv`, install, check `1.9.1 1.6.0`.
+- [ ] `src/load_and_test.py` prints `RESULT: PASS` **before** retraining; `pytest -q` shows `7 passed, 1 skipped`.
+- [ ] `src/score_listings.py … --capacity 3` marks demo-03, demo-04, demo-08.
+- [ ] With `data/raw/train.csv`: `src/train.py` shows 12,464 / 2,529 / 0 shared rescuers and the table above.
+- [ ] Run `src/load_and_test.py` again → `PASS` with the newly trained model.
+- [ ] `src/monitor.py --demo` → `[OK]` then `[INVESTIGATE]`.
+- [ ] Record OS, Python version, outputs and any differences in the Assignment Validation form, then sign.
 
-### Run the notebook
-
-1. Open `notebooks/01_p1_initial_eda.ipynb` in VS Code.
-2. Open the kernel picker in the upper-right corner.
-3. Choose **Python Environments** and select the project's `.venv`. Match the kernel path to the executable printed in Step 4.
-4. Run `import sys; print(sys.executable)` in a notebook cell to verify the kernel path. Restart the kernel and select **Run All**.
-
-### Expected results
-
-| Verification | Expected result |
-|---|---:|
-| Labeled listings loaded | 14,993 |
-| Missing `AgeGroup` values | 0 |
-| Missing `FeeGroup` values | 0 |
-| Missing `PhotoGroup` values | 0 |
-| Expected figure checks | All five return `True` |
-
-The notebook generates the five P1 charts listed under `figures/` in the repository structure.
-
-### Main findings
-
-- The five `AdoptionSpeed` classes have different numbers of listings.
-- Cats had a slightly lower average `AdoptionSpeed` class value than dogs in this dataset.
-- Pets aged 0–5 months tended to appear in faster adoption classes.
-- Adoption fee showed no clear linear relationship with adoption speed.
-- Listings without photos had the highest average `AdoptionSpeed` class value. The share of class 4 listings generally decreased across groups with more photos.
-
-`AdoptionSpeed` is an ordered category. Its average class value summarizes the category codes rather than the number of days to adoption. These patterns describe associations in the historical data. The effect of changing a listing feature would require a separate evaluation.
-
-## P2 — Decision Tree
-
-The model uses `Type`, `Age`, `Fee`, and `PhotoAmt` to predict `AdoptionSpeed`. The data is split by `RescuerID`, so all listings from the same rescuer stay in one set. The split contains 12,464 training listings and 2,529 test listings, with zero shared rescuer IDs.
-
-The majority-class baseline predicts class 4 for every listing because class 4 is the most frequent class in the training set. The Decision Tree has a maximum depth of 4. Both approaches are evaluated on the same test listings.
-
-### Reload the saved model
-
-To verify the model supplied in the repository, run this step **before retraining**. From the repository root, run:
-
-**Windows (PowerShell or Command Prompt)**
-
-```text
-.\.venv\Scripts\python.exe notebooks/P2/p2_load_model.py
-```
-
-**macOS or Linux**
-
-```sh
-./.venv/bin/python notebooks/P2/p2_load_model.py
-```
-
-The script reads the saved model and predicts one fictional listing with `Type=1`, `Age=6`, `Fee=0`, and `PhotoAmt=3`. It runs without the raw CSV. Load only a model file you trust.
-
-Expected output:
-
-```text
-Model features: ['Type', 'Age', 'Fee', 'PhotoAmt']
-Reloaded model prediction: 4
-```
-
-### Train and evaluate
-
-Place the labeled Kaggle `train.csv` at `data/raw/train.csv`. From the project root, run:
-
-**Windows (PowerShell or Command Prompt)**
-
-```text
-.\.venv\Scripts\python.exe notebooks/P2/p2_baseline.py
-```
-
-**macOS or Linux**
-
-```sh
-./.venv/bin/python notebooks/P2/p2_baseline.py
-```
-
-The script prints the split counts, evaluation metrics, and class 4 results. It writes the following files:
-
-- `figures/p2_decision_tree_confusion_matrix.png`
-- `artifacts/p2_decision_tree.joblib`
-
-The training script prints `Original model prediction: 4` for the same fictional listing. Repeat the **Reload the saved model** command for your platform to verify that the locally trained and saved model returns the same prediction.
-
-### Expected test results
-
-| Metric | Majority-class baseline | Decision Tree |
-|---|---:|---:|
-| Accuracy | 27.88% | 34.40% |
-| Correct predictions | 705 of 2,529 | 870 of 2,529 |
-| Macro F1 | 0.0872 | 0.2409 |
-| Quadratic weighted kappa | 0.0000 | 0.2201 |
-
-The tree identified 454 of the 705 actual class 4 listings, giving a recall of 64.40%. It missed the other 251. A rule that flags every class 4 prediction would flag 1,159 of the 2,529 historical test listings for manual review. Of those flagged listings, 454 actually belonged to class 4, giving a precision of 39.17%. The tree also missed all 61 actual class 0 listings.
-
-The historical test results estimate review workload under this rule. Whether acting on the flags improves adoption outcomes remains to be tested in a staff-led pilot.
-
-## P2 Peer Validation Checklist
-
-- [ ] Open the correct repository copy and record the commit ID.
-- [ ] Create and activate the project `.venv`, install dependencies using its Python executable, and verify `Imports OK`.
-- [ ] Run **Reload the saved model** before retraining. Confirm that the supplied model returns class 4 for the fictional listing.
-- [ ] Download the labeled Kaggle CSV and place it at `data/raw/train.csv`.
-- [ ] Run **Train and evaluate**. Confirm 12,464 training listings, 2,529 test listings, and zero shared rescuer IDs.
-- [ ] Compare the actual metrics with the P2 results table. Record any differences.
-- [ ] Open the generated confusion matrix. Confirm that the cell for actual class 4 and predicted class 4 shows 454.
-- [ ] Repeat the **Reload the saved model** command for your platform. Confirm that the reloaded prediction matches the training script's prediction for the same fictional listing.
-- [ ] Record the Python version, actual outputs, and any reproduction issues in the Assignment Validation form. Complete and sign the form after testing.
-
-To validate P1 as well, add the three label CSVs, run the notebook using the project `.venv`, and compare the output with the P1 expected results.
+## Known limitations
+Associations, not causes; 419 of 705 long-wait listings are still missed at 20% capacity;
+same-day adoptions are never predicted; cats and pets under six months are under-flagged;
+historical Malaysian data from 2018–2019; final numbers come from one rescuer-held-out split
+(with bootstrap intervals). Details: report Section 9.
 
 ## Troubleshooting
-
-| What you see | How to proceed |
+| Symptom | Fix |
 |---|---|
-| Git or Python is missing | Run `git --version` and the Python version command for your platform. Install the missing tool from [Git](https://git-scm.com/downloads) or [Python](https://www.python.org/downloads/), or use your OS package manager. Reopen the terminal afterward. |
-| Linux cannot create the venv or reports missing `ensurepip` | Install your distribution's venv package for the Python version you chose, then retry in a fresh environment. |
-| The interpreter points outside the project or a package is missing | Repeat Step 4 using the commands for your platform. For P1, select the same executable in the notebook kernel picker. |
-| pip cannot install a dependency | Record the package, error, OS, and Python version. If you tried a different Python version, retry in a fresh Python 3.13 environment. |
-| The notebook kernel is missing | Enable the VS Code Python and Jupyter extensions, then reopen the notebook. If the environment is still missing from the picker, register it using the commands below. |
-| The saved model is missing or fails to load | Check the commit, the artifact path, and the package versions from Step 4. Record the original artifact check before retraining. Reload the newly trained artifact separately. |
-| Kaggle access or a CSV path fails | Sign in and accept the competition rules if prompted. Check that the labeled file is named `train.csv` and is directly inside `data/raw/`. If access remains blocked, record the blocker and complete the saved-model check. |
-| Results differ from the expected table | Verify the commit, Python and dependency versions, and input file. Report your actual results and any discrepancies in the validation form. |
-
-### Register the P1 kernel if it is missing
-
-Run the command for your platform from the repository root after Step 4 succeeds.
-
-**Windows (PowerShell or Command Prompt)**
-
-```text
-.\.venv\Scripts\python.exe -m ipykernel install --user --name petfinder-validation --display-name "Python (PetFinder validation)"
-```
-
-**macOS or Linux**
-
-```sh
-./.venv/bin/python -m ipykernel install --user --name petfinder-validation --display-name "Python (PetFinder validation)"
-```
-
-Select **Python (PetFinder validation)** in VS Code and rerun the kernel path check in the P1 section.
-
-## P2 Submission Materials
-
-- P2 report draft (`notebooks/P2/p2_report.md`)
-- Stakeholder PowerPoint (`notebooks/P2/p2_stakeholder_presentation.pptx`)
-- Training and evaluation script, saved model, reload script, and confusion matrix
-- README, requirements, and Kaggle data access instructions
-- P1 feedback status and Assignment Validation form (completed by the peer after testing)
-
-At the time of this P2 draft, P1 had not been graded and instructor feedback was not yet available. P2 extends the exploratory analysis with a held-out model evaluation, an explanation of the results for rescue staff, and a standalone model reload demonstration.
+| `FileNotFoundError ... data/raw/train.csv` | Only steps 5 and the notebook need it; follow `data/README.md`. Steps 3–4 work without it. |
+| `No module named petfinder` | Run scripts as `python src/<script>.py` from the repository root (the scripts add `src/` to the path). |
+| Reload warning about scikit-learn version | Install exactly `scikit-learn==1.9.1` (`pip install -r requirements.txt`). |
+| PowerShell blocks activation | Skip activation and use `.venv\Scripts\python ...` as shown. |
+| Different numbers after retraining | Check the commit, `train.csv` (14,993 rows) and library versions; report differences on the form. |
 
 ## References
-
-PetFinder.my. (n.d.). *About PetFinder.my*.
-
-https://www.petfinder.my/about.htm
-
-PetFinder.my. (2018). *PetFinder.my adoption prediction* [Data set]. Kaggle.
-
-https://www.kaggle.com/competitions/petfinder-adoption-prediction
-
-## Author
-
-Min Yang
-
-MSBA 265 — Special Analytics Topics
-
-University of the Pacific
+PetFinder.my. (2018). *PetFinder.my adoption prediction* [Data set]. Kaggle. https://www.kaggle.com/competitions/petfinder-adoption-prediction
+Full reference list: report Section 10.

@@ -1,8 +1,12 @@
-jupyter
-ipykernel
-numpy
-pandas
-matplotlib
-seaborn
+# Core analysis (tested with Python 3.13). scikit-learn and joblib are pinned
+# because the saved artifact must be reloaded with the same versions.
+numpy>=2.2,<3
+pandas>=2.2,<4
+matplotlib>=3.9
+seaborn>=0.13
 scikit-learn==1.9.1
 joblib==1.6.0
+pytest>=8
+# Only needed to re-run the P1 notebook
+jupyter
+ipykernel

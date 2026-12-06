@@ -1,11 +1,11 @@
-# Kaggle dataset files
+# Kaggle competition files: download locally, never commit (competition rules)
 data/raw/*
 !data/raw/.gitkeep
 
 # Python cache
 __pycache__/
 *.py[cod]
-*.pyo
+.pytest_cache/
 
 # Jupyter temporary files
 .ipynb_checkpoints/
@@ -15,13 +15,9 @@ __pycache__/
 venv/
 env/
 
-# VS Code settings
+# Editor / OS files
 .vscode/
-
-# Operating system files
 .DS_Store
 Thumbs.db
-
-# Temporary files
 *.tmp
 *.log

@@ -1,0 +1,9 @@
+rank,PetID,long_wait_score,predicted_class,predicted_outcome,checklist,priority,review_now
+1,demo-03,0.6783,4,Not adopted after 100 days,no photos; short description; no name,High,True
+2,demo-04,0.6765,4,Not adopted after 100 days,fewer than 3 photos; short description,High,True
+3,demo-08,0.6183,4,Not adopted after 100 days,fewer than 3 photos; short description,High,True
+4,demo-01,0.5608,4,Not adopted after 100 days,-,High,False
+5,demo-07,0.5429,4,Not adopted after 100 days,fewer than 3 photos; short description; vaccination status 'not sure',High,False
+6,demo-06,0.2039,3,31-90 days,-,Standard,False
+7,demo-05,0.1996,1,1-7 days,fewer than 3 photos; short description; no name,Standard,False
+8,demo-02,0.092,1,1-7 days,-,Standard,False

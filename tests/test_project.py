@@ -1,4 +1,5 @@
 """Fast checks that run WITHOUT the Kaggle data: python -m pytest -q"""
+import json
 import subprocess
 import sys
 
@@ -7,10 +8,11 @@ import pandas as pd
 import pytest
 
 from petfinder import config
-from petfinder.data import validate_listings
+from petfinder.data import DataValidationError, validate_listings
 from petfinder.evaluation import review_list_metrics
 from petfinder.features import add_engineered_features
 from petfinder.monitoring import psi
+from petfinder.service import score_records
 
 SAMPLE = pd.read_csv(config.SAMPLE_CSV)
 
@@ -52,3 +54,14 @@ def test_reload_in_fresh_process_matches_model_card():
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "PASS" in result.stdout
+
+
+def test_service_scores_and_rejects_invalid_input():
+    records = json.loads(SAMPLE.to_json(orient="records"))
+    out = score_records(records, capacity=2)
+    assert [r["rank"] for r in out] == list(range(1, len(records) + 1))
+    assert sum(r["review_now"] for r in out) == 2
+    with pytest.raises(DataValidationError):
+        score_records([{**records[0], "Type": 9}])
+    with pytest.raises(DataValidationError):
+        score_records([])
